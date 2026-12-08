@@ -1,11 +1,13 @@
 package com.javanauta.usuario.infrastructure.entity;
 
 import jakarta.persistence.*;
+import lombok.Builder;
 import lombok.Data;
 
 @Entity
 @Table
 @Data
+@Builder
 public class Telefone {
 
     @Id
