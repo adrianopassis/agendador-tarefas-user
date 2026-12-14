@@ -1,7 +1,11 @@
 package com.javanauta.usuario.business.service;
 
+import com.javanauta.usuario.business.converter.UsuarioConverter;
+import com.javanauta.usuario.business.dto.UsuarioDTO;
+import com.javanauta.usuario.infrastructure.entity.Usuario;
 import com.javanauta.usuario.infrastructure.repository.UsuarioRepository;
 import lombok.RequiredArgsConstructor;
+import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.stereotype.Service;
 
 @Service
@@ -9,5 +13,12 @@ import org.springframework.stereotype.Service;
 public class UsuarioService {
 
     private final UsuarioRepository usuarioRepository;
+    private final UsuarioConverter usuarioConverter;
+
+    public UsuarioDTO salvaUsuario(UsuarioDTO usuarioDTO) {
+        Usuario usuario = usuarioConverter.paraUsuario(usuarioDTO);
+        usuario = usuarioRepository.save(usuario);
+        return usuarioConverter.paraUsuarioDTO(usuario);
+    }
 
 }
